@@ -28,21 +28,22 @@ interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<DataTableFeatures, TData>[];
   data: TData[];
   defaultFilterColumn?: string;
-  key?: string;
+  keyTable?: string;
 }
 
 export function DataTable<TData extends RowData>({
   columns,
   data,
   defaultFilterColumn,
-  key,
+  keyTable,
 }: DataTableProps<TData>) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
   const [columnVisibility, setColumnVisibility] = React.useState<ColumnVisibilityState>({});
   const [rowSelection, setRowSelection] = React.useState({});
+
   const table = useTable({
-    key,
+    key: keyTable,
     features,
     data,
     columns,
@@ -65,7 +66,7 @@ export function DataTable<TData extends RowData>({
   return (
     <div className="overflow-hidden rounded-md border px-2 py-2">
       <DataTableToolbar table={table} defaultFilterColumn={defaultFilterColumn} />
-      <Table>
+      <Table key={keyTable}>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id}>

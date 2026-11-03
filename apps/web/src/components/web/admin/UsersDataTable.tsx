@@ -327,7 +327,7 @@ export function UsersDataTable() {
 
   return (
     <div className="w-full">
-      <DataTable key="users-table" columns={columns} data={unified || []} />
+      <DataTable keyTable="users-table" columns={columns} data={unified || []} />
     </div>
   );
 }

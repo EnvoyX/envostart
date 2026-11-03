@@ -48,24 +48,22 @@ export const commentCollection = createCollection(
     getKey: (item) => item.id,
     onInsert: async ({ transaction }) => {
       const { modified } = transaction.mutations[0];
-      const newRecord = await createCommentFn({
+      await createCommentFn({
         data: {
           id: modified.id,
           shortPostId: modified.shortPostId as string,
           content: modified.content as string,
         },
       });
-      return newRecord;
     },
     onUpdate: async ({ transaction }) => {
       const { original, modified } = transaction.mutations[0];
-      const updatedCommentFn = await updateCommentFn({
+      await updateCommentFn({
         data: {
           commentId: original.id,
           content: modified.content as string,
         },
       });
-      return updatedCommentFn;
     },
 
     onDelete: async ({ transaction }) => {
