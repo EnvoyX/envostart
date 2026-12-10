@@ -20,14 +20,8 @@ const config = defineConfig({
   },
   build: {
     rolldownOptions: {
-      onwarn(warning, warn) {
-        if (
-          warning.code === 'MODULE_LEVEL_DIRECTIVE' &&
-          (warning.id?.includes('node_modules') || warning.message.includes('node_modules'))
-        ) {
-          return;
-        }
-        warn(warning);
+      checks: {
+        moduleLevelDirective: false,
       },
     },
   },
