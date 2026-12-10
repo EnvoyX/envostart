@@ -174,7 +174,7 @@
     "tsx": "^4.23.1",
     "turbo": "^2.10.11",
     "typescript": "^7.0.2",
-    "vite": "^8.3.5",
+    "vite": "^8.4.2",
     "vite-plugin-mkcert": "^2.1.0",
     "vitest": "^5.0.5",
     "web-vitals": "^5.2.0"

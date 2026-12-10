@@ -18,6 +18,19 @@ const config = defineConfig({
     },
     tsconfigPaths: true,
   },
+  build: {
+    rolldownOptions: {
+      onwarn(warning, warn) {
+        if (
+          warning.code === 'MODULE_LEVEL_DIRECTIVE' &&
+          (warning.id?.includes('node_modules') || warning.message.includes('node_modules'))
+        ) {
+          return;
+        }
+        warn(warning);
+      },
+    },
+  },
   plugins: [
     // contentCollections(),
     // Outputs build to dist/client
