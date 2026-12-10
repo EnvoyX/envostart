@@ -1,6 +1,8 @@
 import { defineConfig } from 'oxfmt';
 
 export default defineConfig({
+  ignorePatterns: ['node_modules', '**/node_modules/**', 'dist', '**/dist/**', '.output', '.turbo'],
+
   printWidth: 100,
   tabWidth: 2,
   useTabs: false,
