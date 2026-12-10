@@ -1,11 +1,11 @@
-import { defineConfig } from "oxlint";
+import { defineConfig } from 'oxlint';
 
 export default defineConfig({
   categories: {
-    correctness: "warn",
+    correctness: 'warn',
   },
   rules: {
-    "eslint/no-unused-vars": "warn",
+    'eslint/no-unused-vars': 'warn',
   },
   options: { typeAware: true, typeCheck: true },
 });
