@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "vite dev --port 3000",
     "build": "vite build",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types",
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "oxlint",
@@ -151,6 +153,7 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.3",
     "@iconify/json": "^2.2.498",
     "@iconify/tailwind4": "^1.2.3",
     "@sanity/codegen": "^8.2.0",
@@ -177,6 +180,7 @@
     "vite": "^8.4.2",
     "vite-plugin-mkcert": "^2.1.0",
     "vitest": "^5.0.5",
-    "web-vitals": "^5.2.0"
+    "web-vitals": "^5.2.0",
+    "wrangler": "^4.173.1"
   }
 }

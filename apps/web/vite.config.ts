@@ -1,5 +1,6 @@
 import { fileURLToPath, URL } from 'url';
 
+import { cloudflare } from '@cloudflare/vite-plugin';
 // import contentCollections from "@content-collections/vite";
 import tailwindcss from '@tailwindcss/vite';
 import { devtools } from '@tanstack/devtools-vite';
@@ -10,6 +11,8 @@ import { nitro } from 'nitro/vite';
 import { defineConfig } from 'vite';
 // import mkcert from "vite-plugin-mkcert";
 // import netlify from '@netlify/vite-plugin-tanstack-start'
+
+const isCloudflare = process.env.DEPLOY_TARGET === 'cloudflare';
 
 const config = defineConfig({
   resolve: {
@@ -32,15 +35,18 @@ const config = defineConfig({
     // Disabled nitro if using netlify to deploy
     // Outputs build to .output (using it on Vercel runs fine)
     devtools(),
-    nitro({
-      /**
-       * FIXME: invalid ssr_exports from build, remove this once the Rolldown fix is out
-       *
-       * @see https://github.com/TanStack/router/issues/8031
-       * @see https://github.com/nitrojs/nitro/issues/4533
-       */
-      inlineDynamicImports: true,
-    }),
+    isCloudflare
+      ? cloudflare({ viteEnvironment: { name: 'ssr' } })
+      : nitro({
+          /**
+           * FIXME: invalid ssr_exports from build, remove this once the Rolldown fix is out
+           *
+           * @see https://github.com/TanStack/router/issues/8031
+           * @see https://github.com/nitrojs/nitro/issues/4533
+           */
+          inlineDynamicImports: true,
+        }),
+    ,
     tailwindcss(),
     tanstackStart(),
     viteReact(),

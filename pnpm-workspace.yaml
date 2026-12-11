@@ -143,6 +143,8 @@ permissions:
     skills: true
   '@tanstack/router-plugin':
     skills: true
+  workerd:
+    build: true
 skills:
   dirs:
     - .agent/skills
