@@ -48,7 +48,6 @@ const config = defineConfig({
           inlineDynamicImports: true,
         }),
     tailwindcss(),
-    tanstackStart(),
     viteReact(),
     // mkcert(),
     redact(),

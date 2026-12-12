@@ -15,6 +15,7 @@ allowBuilds:
   sharp: true
   simple-git-hooks: true
   unrs-resolver: true
+  workerd: true
 minimumReleaseAgeExclude:
   - shadcn@4.9.0
   - '@tanstack/ai-client@0.16.2 || 0.18.2 || 0.39.3'
