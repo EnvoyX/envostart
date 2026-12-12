@@ -11,7 +11,8 @@
     "SANITY_SESSION_SECRET",
     "VITE_SANITY_PROJECT_ID",
     "VITE_SANITY_DATASET",
-    "VITE_SANITY_STUDIO_URL"
+    "VITE_SANITY_STUDIO_URL",
+    "DEPLOY_TARGET"
   ],
   "globalDependencies": ["**/.env.*local", ".env", ".env.local"],
   "tasks": {
@@ -41,6 +42,10 @@
       ],
       "inputs": ["$TURBO_DEFAULT$", ".env*"]
     },
+    "build:cf": {
+      "dependsOn": ["^build", "db:generate"],
+      "outputs": ["dist/**", ".wrangler/deploy/**"]
+    },
     "dev": {
       "cache": false,
       "persistent": true
@@ -60,6 +65,9 @@
     },
     "fmt:check": {
       "outputs": []
+    },
+    "db:generate": {
+      "cache": false
     }
   }
 }

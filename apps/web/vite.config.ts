@@ -35,18 +35,20 @@ const config = defineConfig({
     // Disabled nitro if using netlify to deploy
     // Outputs build to .output (using it on Vercel runs fine)
     devtools(),
-    isCloudflare
-      ? cloudflare({ viteEnvironment: { name: 'ssr' } })
-      : nitro({
-          /**
-           * FIXME: invalid ssr_exports from build, remove this once the Rolldown fix is out
-           *
-           * @see https://github.com/TanStack/router/issues/8031
-           * @see https://github.com/nitrojs/nitro/issues/4533
-           */
-          inlineDynamicImports: true,
-        }),
-    ,
+    ...(isCloudflare
+      ? [cloudflare({ viteEnvironment: { name: 'ssr' } }), tanstackStart()]
+      : [
+          tanstackStart(),
+          nitro({
+            /**
+             * FIXME: invalid ssr_exports from build, remove this once the Rolldown fix is out
+             *
+             * @see https://github.com/TanStack/router/issues/8031
+             * @see https://github.com/nitrojs/nitro/issues/4533
+             */
+            inlineDynamicImports: true,
+          }),
+        ]),
     tailwindcss(),
     tanstackStart(),
     viteReact(),
