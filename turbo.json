@@ -46,6 +46,10 @@
       "dependsOn": ["^build", "db:generate"],
       "outputs": ["dist/**", ".wrangler/deploy/**"]
     },
+    "build:netlify": {
+      "dependsOn": ["^build", "db:generate"],
+      "outputs": ["dist/**", ".netlify/**"]
+    },
     "dev": {
       "cache": false,
       "persistent": true

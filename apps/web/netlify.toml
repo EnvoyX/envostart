@@ -1,3 +1,4 @@
 [build]
-  command = "vite build"
-  publish = "dist/client"
+base = "apps/web"
+command = "pnpm run build:netlify"
+publish = "dist/client"
