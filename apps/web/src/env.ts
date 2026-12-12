@@ -87,4 +87,12 @@ export const env = createEnv({
    * option as true.
    */
   emptyStringAsUndefined: true,
+  onValidationError: (issues) => {
+    console.error('❌ Invalid environment variables:', JSON.stringify(issues, null, 2));
+    throw new Error('Invalid environment variables');
+  },
+  onInvalidAccess: (key) => {
+    console.error(`❌ Access to invalid environment variable: ${key}`);
+    throw new Error(`Access to invalid environment variable: ${key}`);
+  },
 });
