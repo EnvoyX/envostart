@@ -68,10 +68,14 @@ const config = defineConfig({
     // mkcert(),
     redact(),
   ],
-  ssr: {
-    noExternal: true,
-    external: ['pg', 'pg-native', 'esbuild'],
-  },
+  ...(isNetlify
+    ? {
+        ssr: {
+          noExternal: true,
+          external: ['pg', 'pg-native', 'esbuild'],
+        },
+      }
+    : {}),
 });
 
 export default config;
