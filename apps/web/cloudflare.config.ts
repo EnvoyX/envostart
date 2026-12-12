@@ -48,6 +48,8 @@ export default defineConfig({
     env: {
       ASSETS: bindings.assets(),
       DEPLOY_TARGET: bindings.text('cloudflare'),
+      BETTER_AUTH_URL: bindings.text('https://envostart.envoydev.workers.dev'),
+      VITE_BASE_URL: bindings.text('https://envostart.envoydev.workers.dev'),
       //   NODE_ENV: bindings.text("production"),
       //   VITE_BASE_URL: bindings.text(process.env.VITE_BASE_URL ?? ""),
       //   VITE_STORYBLOK_DELIVERY_API_TOKEN: bindings.text(
