@@ -1,6 +1,9 @@
 [build]
-command = "pnpm run build:netlify"
+command = "pnpm --filter web-tanstack run build:netlify"
 publish = "apps/web/dist/client"
 
+[functions]
+directory = "apps/web/.netlify/v1/functions"
+
 [build.environment]
-SECRETS_SCAN_OMIT_KEYS = "TZ,VITE_BASE_URL,VITE_IMGBB_API_KEY,VITE_SANITY_DATASET,VITE_SANITY_PROJECT_ID,VITE_SANITY_STUDIO_URL,VITE_STORYBLOK_DELIVERY_API_TOKEN,BETTER_AUTH_URL"
+SECRETS_SCAN_OMIT_KEYS = "TZ,VITE_BASE_URL,VITE_IMGBB_API_KEY,VITE_SANITY_DATASET,VITE_SANITY_PROJECT_ID,VITE_SANITY_STUDIO_URL,VITE_STORYBLOK_DELIVERY_API_TOKEN"
