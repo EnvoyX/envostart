@@ -68,6 +68,9 @@ const config = defineConfig({
     // mkcert(),
     redact(),
   ],
+  ssr: {
+    noExternal: ['react-syntax-highlighter'],
+  },
 });
 
 export default config;
