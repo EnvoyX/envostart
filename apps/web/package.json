@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev --port 3000",
-    "build": "cross-env DEPLOY_TARGET=vercel vite build",
-    "build:cf": "cross-env DEPLOY_TARGET=cloudflare vite build",
+    "build": "prisma generate && cross-env DEPLOY_TARGET=vercel vite build",
+    "build:cf": "prisma generate && cross-env DEPLOY_TARGET=cloudflare vite build",
     "deploy": "cf deploy --force",
     "cf-typegen": "wrangler types",
     "preview": "vite preview",
@@ -21,7 +21,8 @@
     "db:migrate": "dotenv -e .env -- prisma migrate dev",
     "db:studio": "dotenv -e .env -- prisma studio",
     "db:seed": "dotenv -e .env -- prisma db seed",
-    "clean": "rimraf .turbo dist node_modules"
+    "clean": "rimraf .turbo dist node_modules",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

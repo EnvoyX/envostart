@@ -6,3 +6,6 @@
 !.env.example
 .cloudflare/
 node_modules/
+src/generated/prisma/
+src/generated/prisma-cloudflare/
+

@@ -16,9 +16,22 @@ const isCloudflare = process.env.DEPLOY_TARGET === 'cloudflare';
 
 const config = defineConfig({
   resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-    },
+    alias: [
+      ...(isCloudflare
+        ? [
+            {
+              find: '@/generated/prisma/client',
+              replacement: fileURLToPath(
+                new URL('./src/generated/prisma-cloudflare/client.ts', import.meta.url),
+              ),
+            },
+          ]
+        : []),
+      {
+        find: '@',
+        replacement: fileURLToPath(new URL('./src', import.meta.url)),
+      },
+    ],
     tsconfigPaths: true,
   },
   build: {

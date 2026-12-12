@@ -1,6 +1,7 @@
 import { defineConfig } from 'prisma/config';
 
-import { env as envConfig } from './src/env';
+// import { env as envConfig } from './src/env';
+const DIRECT_URL = process.env.DIRECT_URL ?? '';
 
 export default defineConfig({
   schema: './prisma/schema.prisma',
@@ -9,6 +10,7 @@ export default defineConfig({
     seed: 'tsx prisma/seed.ts',
   },
   datasource: {
-    url: envConfig.DIRECT_URL,
+    url: DIRECT_URL,
+    // url: envConfig.DIRECT_URL,
   },
 });
