@@ -44,10 +44,6 @@ const config = defineConfig({
   },
   plugins: [
     // contentCollections(),
-    // Outputs build to dist/client
-    // netlify(),
-    // Disabled nitro if using netlify to deploy
-    // Outputs build to .output (using it on Vercel runs fine)
     devtools(),
     tanstackStart(),
     isCloudflare
