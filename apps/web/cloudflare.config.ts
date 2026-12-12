@@ -56,8 +56,14 @@ export default defineConfig({
     },
     observability: {
       logs: {
-        enabled: false,
+        enabled: true,
         invocationLogs: true,
+      },
+      traces: {
+        enabled: true,
+      },
+      issues: {
+        enabled: true,
       },
     },
   },
