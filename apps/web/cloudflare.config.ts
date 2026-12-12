@@ -1,7 +1,5 @@
 import { bindings, defineConfig } from 'cf/config';
 
-process.loadEnvFile(new URL('./.env', import.meta.url));
-
 /**
  * Secret-like files were detected but not read or migrated: .env. Only `secrets.required` entries
  * are migrated.
