@@ -2,3 +2,6 @@
 base = "apps/web"
 command = "pnpm run build:netlify"
 publish = "dist/client"
+
+[build.environment]
+SECRETS_SCAN_OMIT_KEYS = "TZ,VITE_BASE_URL,VITE_IMGBB_API_KEY,VITE_SANITY_DATASET,VITE_SANITY_PROJECT_ID,VITE_SANITY_STUDIO_URL,VITE_STORYBLOK_DELIVERY_API_TOKEN,BETTER_AUTH_URL"
