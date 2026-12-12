@@ -42,17 +42,20 @@ const env = Object.fromEntries(requiredSecrets.map((name) => [name, bindings.sec
 export default defineConfig({
   worker: {
     name: 'envostart',
+    assets: {},
     compatibilityDate: '2026-12-12',
     compatibilityFlags: ['nodejs_compat'],
     entrypoint: '@tanstack/react-start/server-entry',
     env: {
       ...env,
+      ASSETS: bindings.assets(),
       NODE_ENV: bindings.text('production'),
       DEPLOY_TARGET: bindings.text('cloudflare'),
       VITE_BASE_URL: bindings.text(process.env.VITE_BASE_URL ?? ''),
       VITE_STORYBLOK_DELIVERY_API_TOKEN: bindings.text(
         process.env.VITE_STORYBLOK_DELIVERY_API_TOKEN ?? '',
       ),
+      STORYBLOK_PREVIEW_SECRET: bindings.secret(),
     },
     observability: {
       logs: {
