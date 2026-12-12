@@ -24,6 +24,7 @@ export const env = createEnv({
     UPLOADTHING_APP_ID: z.string().min(1),
     SANITY_API_READ_TOKEN: z.string().min(1),
     SANITY_SESSION_SECRET: z.string().min(1),
+    DEPLOY_TARGET: z.string().min(1),
   },
 
   /**
@@ -68,6 +69,7 @@ export const env = createEnv({
     SANITY_SESSION_SECRET: process.env.SANITY_SESSION_SECRET,
     VITE_BASE_URL: import.meta.env.VITE_BASE_URL,
     VITE_STORYBLOK_DELIVERY_API_TOKEN: import.meta.env.VITE_STORYBLOK_DELIVERY_API_TOKEN,
+    DEPLOY_TARGET: process.env.DEPLOY_TARGET,
     // VITE_SANITY_PROJECT_ID: process.env.VITE_SANITY_PROJECT_ID,
     // VITE_SANITY_DATASET: process.env.VITE_SANITY_DATASET,
     // VITE_SANITY_STUDIO_URL: process.env.VITE_SANITY_STUDIO_URL,
