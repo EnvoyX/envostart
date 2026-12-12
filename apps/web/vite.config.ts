@@ -69,7 +69,8 @@ const config = defineConfig({
     redact(),
   ],
   ssr: {
-    noExternal: ['react-syntax-highlighter'],
+    noExternal: true,
+    external: ['pg', 'pg-native', 'esbuild'],
   },
 });
 
