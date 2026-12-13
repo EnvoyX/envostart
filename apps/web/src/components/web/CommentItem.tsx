@@ -12,7 +12,7 @@ import {
   //   DropdownMenuGroup,
   DropdownMenuItem,
   //   DropdownMenuLabel,
-  DropdownMenuSeparator,
+  // DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { UserRole } from "@/generated/prisma/enums";
@@ -31,7 +31,6 @@ interface ChatItemProps {
     post_slug: string | null;
     shortPostId: string | null;
     parentId: string | null;
-    readonly $synced: boolean;
     readonly $origin: VirtualOrigin;
     readonly $key: string;
     readonly $collectionId: string;

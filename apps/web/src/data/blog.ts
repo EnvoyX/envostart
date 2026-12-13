@@ -1,13 +1,12 @@
-import { createServerFn } from '@tanstack/react-start';
-import slugify from 'slugify';
-import { z } from 'zod';
+import { createServerFn } from "@tanstack/react-start";
+import slugify from "slugify";
+import { z } from "zod";
 
-import { db } from '@/lib/db';
-import { authMiddleware } from '@/middlewares/auth';
-import { postSchema } from '@/schemas/blog';
-import { payloadSdk } from '@/server/payload-sdk';
+import { db } from "@/lib/db";
+import { authMiddleware } from "@/middlewares/auth";
+import { postSchema } from "@/schemas/blog";
 
-export const getPostFn = createServerFn({ method: 'GET' })
+export const getPostFn = createServerFn({ method: "GET" })
   .validator((slug: string) => slug)
   .handler(async ({ data: slug }) => {
     return await db.post.findUnique({
@@ -17,7 +16,7 @@ export const getPostFn = createServerFn({ method: 'GET' })
         tags: true,
         comments: {
           include: { user: true },
-          orderBy: { createdAt: 'desc' },
+          orderBy: { createdAt: "desc" },
         },
         _count: {
           select: { likes: true, comments: true },
@@ -27,11 +26,11 @@ export const getPostFn = createServerFn({ method: 'GET' })
     });
   });
 
-export const getAllLikes = createServerFn({ method: 'GET' }).handler(async () => {
+export const getAllLikes = createServerFn({ method: "GET" }).handler(async () => {
   return await db.like.findMany();
 });
 
-export const getAllComments = createServerFn({ method: 'GET' }).handler(async () => {
+export const getAllComments = createServerFn({ method: "GET" }).handler(async () => {
   return await db.comment.findMany({
     include: {
       user: true,
@@ -39,7 +38,7 @@ export const getAllComments = createServerFn({ method: 'GET' }).handler(async ()
   });
 });
 
-export const getPostLikesFn = createServerFn({ method: 'GET' })
+export const getPostLikesFn = createServerFn({ method: "GET" })
   .validator(
     z.object({
       postId: z.string(),
@@ -55,7 +54,7 @@ export const getPostLikesFn = createServerFn({ method: 'GET' })
     });
   });
 
-export const getPostCommentsFn = createServerFn({ method: 'GET' })
+export const getPostCommentsFn = createServerFn({ method: "GET" })
   .validator(
     z.object({
       postId: z.string(),
@@ -74,7 +73,7 @@ export const getPostCommentsFn = createServerFn({ method: 'GET' })
     });
   });
 
-export const toggleLikeFn = createServerFn({ method: 'POST' })
+export const toggleLikeFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(z.object({ id: z.string(), postId: z.string(), slug: z.string() }))
   .handler(async ({ data, context }) => {
@@ -108,7 +107,7 @@ export const toggleLikeFn = createServerFn({ method: 'POST' })
     return { liked: true };
   });
 
-export const createCommentFn = createServerFn({ method: 'POST' })
+export const createCommentFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(
     z.object({
@@ -132,7 +131,7 @@ export const createCommentFn = createServerFn({ method: 'POST' })
     });
   });
 
-export const updateCommentFn = createServerFn({ method: 'POST' })
+export const updateCommentFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(z.object({ commentId: z.string(), content: z.string().min(1) }))
   .handler(async ({ data, context }) => {
@@ -142,7 +141,7 @@ export const updateCommentFn = createServerFn({ method: 'POST' })
     });
   });
 
-export const deleteCommentFn = createServerFn({ method: 'POST' })
+export const deleteCommentFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(z.object({ commentId: z.string() }))
   .handler(async ({ data }) => {
@@ -152,7 +151,7 @@ export const deleteCommentFn = createServerFn({ method: 'POST' })
     return { success: true };
   });
 
-export const createPostFn = createServerFn({ method: 'POST' })
+export const createPostFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(postSchema)
   .handler(async ({ data, context }) => {
@@ -183,7 +182,7 @@ export const createPostFn = createServerFn({ method: 'POST' })
     return post;
   });
 
-export const updatePostFn = createServerFn({ method: 'POST' })
+export const updatePostFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(
     postSchema.extend({
@@ -231,20 +230,20 @@ export const updatePostFn = createServerFn({ method: 'POST' })
     });
   });
 
-export const getMyPostsFn = createServerFn({ method: 'GET' })
+export const getMyPostsFn = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .handler(async ({ context }) => {
     return await db.post.findMany({
       where: { authorId: context.user.id as string },
-      orderBy: { createdAt: 'desc' },
+      orderBy: { createdAt: "desc" },
       include: { author: true, tags: true, likes: true, comments: true, _count: true },
     });
   });
 
-export const getPostsFn = createServerFn({ method: 'GET' }).handler(async () => {
+export const getPostsFn = createServerFn({ method: "GET" }).handler(async () => {
   return await db.post.findMany({
     where: { published: true },
-    orderBy: { createdAt: 'desc' },
+    orderBy: { createdAt: "desc" },
     include: {
       author: true,
       likes: true,
@@ -259,20 +258,20 @@ export const getPostsFn = createServerFn({ method: 'GET' }).handler(async () => 
   });
 });
 
-export const getAuthorPostsFn = createServerFn({ method: 'GET' }).handler(async () => {
+export const getAuthorPostsFn = createServerFn({ method: "GET" }).handler(async () => {
   return await db.post.findMany({
     where: {
       published: true,
       author: {
-        email: 'muhamadhanifhafizhan@gmail.com',
+        email: "muhamadhanifhafizhan@gmail.com",
       },
     },
-    orderBy: { createdAt: 'desc' },
+    orderBy: { createdAt: "desc" },
     include: { author: true, likes: true, tags: true, comments: true, _count: true },
   });
 });
 
-export const deletePostFn = createServerFn({ method: 'POST' })
+export const deletePostFn = createServerFn({ method: "POST" })
   .validator(
     z.object({
       postId: z.string(),

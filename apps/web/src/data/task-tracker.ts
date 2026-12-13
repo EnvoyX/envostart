@@ -1,16 +1,16 @@
-import { Status } from '@/generated/prisma/enums'
-import { db } from '@/lib/db'
-import { authMiddleware } from '@/middlewares/auth'
+// import { Status } from '@/generated/prisma/enums'
+import { db } from "@/lib/db";
+import { authMiddleware } from "@/middlewares/auth";
 import {
   taskListSchema,
   taskSchema,
   updateTaskListSchema,
-  updateTaskSchema,
-} from '@/schemas/task-tracker'
-import { createServerFn } from '@tanstack/react-start'
-import z from 'zod'
+  // updateTaskSchema,
+} from "@/schemas/task-tracker";
+import { createServerFn } from "@tanstack/react-start";
+import z from "zod";
 
-export const createTaskListFn = createServerFn({ method: 'POST' })
+export const createTaskListFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(taskListSchema)
   .handler(async ({ data, context }) => {
@@ -20,10 +20,10 @@ export const createTaskListFn = createServerFn({ method: 'POST' })
         title: data.title,
         description: data.description,
       },
-    })
-  })
+    });
+  });
 
-export const updateTaskListFn = createServerFn({ method: 'POST' })
+export const updateTaskListFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(updateTaskListSchema)
   .handler(async ({ data, context }) => {
@@ -36,10 +36,10 @@ export const updateTaskListFn = createServerFn({ method: 'POST' })
         title: data.title,
         description: data.description,
       },
-    })
-  })
+    });
+  });
 
-export const deleteTaskListFn = createServerFn({ method: 'POST' })
+export const deleteTaskListFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(
     z.object({
@@ -51,10 +51,10 @@ export const deleteTaskListFn = createServerFn({ method: 'POST' })
       where: {
         id: data.taskListId,
       },
-    })
-  })
+    });
+  });
 
-export const fetchTaskListsFn = createServerFn({ method: 'GET' })
+export const fetchTaskListsFn = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .handler(async ({ context }) => {
     const taksLists = await db.taskList.findMany({
@@ -64,12 +64,12 @@ export const fetchTaskListsFn = createServerFn({ method: 'GET' })
       include: {
         tasks: true,
       },
-    })
+    });
 
-    return taksLists
-  })
+    return taksLists;
+  });
 
-export const fetchTaskListByIdFn = createServerFn({ method: 'GET' })
+export const fetchTaskListByIdFn = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .validator(
     z.object({
@@ -84,12 +84,12 @@ export const fetchTaskListByIdFn = createServerFn({ method: 'GET' })
       include: {
         tasks: true,
       },
-    })
+    });
 
-    return taskList
-  })
+    return taskList;
+  });
 
-export const createTaskFn = createServerFn({ method: 'POST' })
+export const createTaskFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(taskSchema)
   .handler(async ({ data, context }) => {
@@ -103,7 +103,7 @@ export const createTaskFn = createServerFn({ method: 'POST' })
         status: data.status,
         dueDate: data.dueDate,
       },
-    })
+    });
     await db.taskList.update({
       where: {
         id: data.listId,
@@ -111,16 +111,16 @@ export const createTaskFn = createServerFn({ method: 'POST' })
       data: {
         updatedAt: new Date(),
       },
-    })
-  })
-export const updateTaskFn = createServerFn({ method: 'POST' })
+    });
+  });
+export const updateTaskFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(
     z.object({
       title: z.string(),
       description: z.string().optional(),
-      status: z.enum(['TODO', 'IN_PROGRESS', 'DONE', 'CANCELLED']),
-      priority: z.enum(['LOW', 'MEDIUM', 'HIGH', 'URGENT']),
+      status: z.enum(["TODO", "IN_PROGRESS", "DONE", "CANCELLED"]),
+      priority: z.enum(["LOW", "MEDIUM", "HIGH", "URGENT"]),
       dueDate: z.date(),
       taskId: z.string(),
       listId: z.string(),
@@ -138,7 +138,7 @@ export const updateTaskFn = createServerFn({ method: 'POST' })
         status: data.status,
         dueDate: data.dueDate,
       },
-    })
+    });
 
     await db.taskList.update({
       where: {
@@ -147,16 +147,16 @@ export const updateTaskFn = createServerFn({ method: 'POST' })
       data: {
         updatedAt: new Date(),
       },
-    })
-  })
+    });
+  });
 
-export const updateTaskStatusFn = createServerFn({ method: 'POST' })
+export const updateTaskStatusFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(
     z.object({
       taskId: z.string(),
       listId: z.string(),
-      status: z.enum(['TODO', 'IN_PROGRESS', 'DONE', 'CANCELLED']),
+      status: z.enum(["TODO", "IN_PROGRESS", "DONE", "CANCELLED"]),
     }),
   )
   .handler(async ({ data }) => {
@@ -167,7 +167,7 @@ export const updateTaskStatusFn = createServerFn({ method: 'POST' })
       data: {
         status: data.status,
       },
-    })
+    });
     await db.taskList.update({
       where: {
         id: data.listId,
@@ -175,10 +175,10 @@ export const updateTaskStatusFn = createServerFn({ method: 'POST' })
       data: {
         updatedAt: new Date(),
       },
-    })
-  })
+    });
+  });
 
-export const deleteTaskFn = createServerFn({ method: 'POST' })
+export const deleteTaskFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(
     z.object({
@@ -191,7 +191,7 @@ export const deleteTaskFn = createServerFn({ method: 'POST' })
       where: {
         id: data.taskId,
       },
-    })
+    });
     await db.taskList.update({
       where: {
         id: data.listId,
@@ -199,21 +199,21 @@ export const deleteTaskFn = createServerFn({ method: 'POST' })
       data: {
         updatedAt: new Date(),
       },
-    })
-  })
+    });
+  });
 
 export const setStatusTaskListFn = createServerFn({
-  method: 'POST',
+  method: "POST",
 })
   .middleware([authMiddleware])
   .validator(
     z.object({
       taskId: z.string(),
-      status: z.enum(['ACTIVE', 'INACTIVE']),
+      status: z.enum(["ACTIVE", "INACTIVE"]),
     }),
   )
   .handler(async ({ data }) => {
-    if (data.status === 'ACTIVE') {
+    if (data.status === "ACTIVE") {
       await db.taskList.update({
         where: {
           id: data.taskId,
@@ -221,8 +221,8 @@ export const setStatusTaskListFn = createServerFn({
         data: {
           active: true,
         },
-      })
-    } else if (data.status === 'INACTIVE') {
+      });
+    } else if (data.status === "INACTIVE") {
       await db.taskList.update({
         where: {
           id: data.taskId,
@@ -230,6 +230,6 @@ export const setStatusTaskListFn = createServerFn({
         data: {
           active: false,
         },
-      })
+      });
     }
-  })
+  });

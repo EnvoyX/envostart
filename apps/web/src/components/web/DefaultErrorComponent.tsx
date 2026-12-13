@@ -1,8 +1,8 @@
-import { ErrorComponentProps, useRouter } from '@tanstack/react-router';
-import { useNavigate } from '@tanstack/react-router';
-import { useEffect } from 'react';
+import { ErrorComponentProps, useRouter } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
 
-import { Button } from '../ui/button';
+import { Button } from "../ui/button";
 
 export function DefaultErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
@@ -16,8 +16,8 @@ export function DefaultErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-transparent px-6 py-24 text-center">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -bottom-[20%] right-[10%] h-125 w-125 rounded-full bg-red-900/10 blur-[120px]" />
-        <div className="absolute -top-[10%] left-[10%] h-100 w-100 rounded-full bg-white/5 blur-[100px]" />
+        <div className="absolute bottom-[-20%] right-[10%] h-125 w-125 rounded-full bg-red-900/10 blur-[120px]" />
+        <div className="absolute top-[-10%] left-[10%] h-100 w-100 rounded-full bg-white/5 blur-[100px]" />
       </div>
 
       <div className="relative z-10 max-w-2xl">
@@ -56,7 +56,7 @@ export function DefaultErrorComponent({ error, reset }: ErrorComponentProps) {
           <Button
             onClick={() => {
               reset();
-              router.invalidate();
+              void router.invalidate();
             }}
             className="rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/90 transition-all active:scale-95 cursor-pointer"
           >
@@ -65,8 +65,8 @@ export function DefaultErrorComponent({ error, reset }: ErrorComponentProps) {
 
           <Button
             onClick={() => {
-              navigate({
-                to: '/',
+              void navigate({
+                to: "/",
                 replace: true,
               });
             }}

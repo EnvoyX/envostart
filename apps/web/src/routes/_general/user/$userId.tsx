@@ -330,7 +330,7 @@ function PublicProfileComponent() {
       <Tabs
         defaultValue={currentTab}
         onValueChange={(value) => {
-          navigate({
+          void navigate({
             search: () => ({
               currentTab: value as "blogs" | "posts" | "images" | "albums",
             }),

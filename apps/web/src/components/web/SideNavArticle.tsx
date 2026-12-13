@@ -1,5 +1,5 @@
-import { ListIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { ListIcon } from "lucide-react";
+import { useEffect, useState } from "react";
 
 type ArticlePost =
   | {
@@ -24,22 +24,23 @@ type ArticlePost =
 export function extractHeadings(markdown: string) {
   // use a regex to find everything between ``` and ``` and replace it with an empty string before looking for headings.
   const cleanMarkdown = markdown
-    .replace(/```[\s\S]*?```/g, '') // remove code blocks within ```
-    .replace(/`.*?`/g, ''); // remove inline code (i.e. comments)
+    .replace(/```[\s\S]*?```/g, "") // remove code blocks within ```
+    .replace(/`.*?`/g, ""); // remove inline code (i.e. comments)
 
-  const lines = cleanMarkdown.split('\n');
+  const lines = cleanMarkdown.split("\n");
   const headings: { text: string; id: string; level: number }[] = [];
 
   lines.forEach((line) => {
     // adjust the # match: i.e. {2,3} or {1,6} to match 1 to 6 '#' symbols
     const match = line.match(/^(#{1,6})\s+(.*)/);
     if (match) {
-      const level = match[1].length;
-      const text = match[2];
-      const id = text
-        .toLowerCase()
-        .replace(/\s+/g, '-')
-        .replace(/[^\w-]/g, '');
+      const level = match[1]?.length || 1;
+      const text = match[2] || "";
+      const id =
+        text
+          .toLowerCase()
+          .replace(/\s+/g, "-")
+          .replace(/[^\w-]/g, "") || "";
 
       headings.push({ text, id, level });
     }
@@ -70,10 +71,10 @@ export default function SideNavArticle({ post }: { post: ArticlePost }) {
         });
       },
       // rootMargin: -top -right -bottom -left
-      { rootMargin: '-80px 0px 0px 0px', threshold: 0 }, // adjusts when the link triggers
+      { rootMargin: "-80px 0px 0px 0px", threshold: 0 }, // adjusts when the link triggers
     );
 
-    document.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((h) => observer.observe(h));
+    document.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((h) => observer.observe(h));
     return () => observer.disconnect();
   }, []);
   return (
@@ -92,13 +93,13 @@ export default function SideNavArticle({ post }: { post: ArticlePost }) {
                 key={heading.id}
                 href={`#${heading.id}`}
                 className={`block py-1.5 pr-4 text-sm transition-all border-l-3 -ml-0.5 hover:text-white
-                ${isActive ? ' bg-primary/10 text-primary border-primary font-medium' : 'text-zinc-400'}
-                ${heading.level === 1 && 'pl-2'}
-                ${heading.level === 2 && 'pl-4'}
-                ${heading.level === 3 && 'pl-6'}
-                ${heading.level === 4 && 'pl-8'}
-                ${heading.level === 5 && 'pl-10'}
-                ${heading.level === 6 && 'pl-12'}
+                ${isActive ? " bg-primary/10 text-primary border-primary font-medium" : "text-zinc-400"}
+                ${heading.level === 1 && "pl-2"}
+                ${heading.level === 2 && "pl-4"}
+                ${heading.level === 3 && "pl-6"}
+                ${heading.level === 4 && "pl-8"}
+                ${heading.level === 5 && "pl-10"}
+                ${heading.level === 6 && "pl-12"}
 
                  hover:bg-slate-500/5`}
               >
@@ -109,7 +110,7 @@ export default function SideNavArticle({ post }: { post: ArticlePost }) {
         </nav>
 
         <button
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="mt-8 text-xs text-slate-500 hover:text-primary transition-colors flex items-center gap-1 cursor-pointer"
         >
           Back to top ↑

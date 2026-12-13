@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { Link } from '@tanstack/react-router';
-import { BookMarkedIcon, Key, LucideIcon } from 'lucide-react';
+import { Link } from "@tanstack/react-router";
+import { LucideIcon } from "lucide-react";
 
 import {
   SidebarGroup,
@@ -9,11 +9,11 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from '@/components/ui/sidebar';
-import { UserSession } from '@/data/session';
-import { allowedRoles } from '@/lib/constants';
+} from "@/components/ui/sidebar";
+import { UserSession } from "@/data/session";
+import { allowedRoles } from "@/lib/constants";
 
-import { navItemsAdmin } from '../NavItems';
+import { navItemsAdmin } from "../NavItems";
 
 type NavPrimaryProps = {
   items: {
@@ -24,7 +24,7 @@ type NavPrimaryProps = {
       exact: boolean;
     };
   }[];
-  user: UserSession['user'];
+  user: UserSession["user"];
 };
 
 export function NavPrimary({ items, user }: NavPrimaryProps) {
@@ -41,7 +41,7 @@ export function NavPrimary({ items, user }: NavPrimaryProps) {
                       <Link
                         to={item.to}
                         activeProps={{
-                          className: 'bg-primary/10! text-primary! border-r-2! border-primary!',
+                          className: "bg-primary/10! text-primary! border-r-2! border-primary!",
                         }}
                         className="flex items-center gap-3! px-3! py-3! text-sm! font-medium! rounded-lg! transition-colors! hover:bg-white/5!"
                         activeOptions={item.activeOptions}
@@ -64,7 +64,7 @@ export function NavPrimary({ items, user }: NavPrimaryProps) {
                   <Link
                     to={item.to}
                     activeProps={{
-                      className: 'bg-primary/10! text-primary! border-r-2! border-primary!',
+                      className: "bg-primary/10! text-primary! border-r-2! border-primary!",
                     }}
                     className="flex items-center gap-3! px-3! py-3! text-sm! font-medium! rounded-lg! transition-colors! hover:bg-white/5!"
                     activeOptions={item.activeOptions}

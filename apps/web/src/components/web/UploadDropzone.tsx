@@ -1,20 +1,20 @@
-import { createId } from '@paralleldrive/cuid2';
-import { useQueryClient } from '@tanstack/react-query';
-import { useRouter } from '@tanstack/react-router';
-import { Effect } from 'effect';
-import { Grid2x2, ListIcon, Trash2, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
-import { useCallback, useRef, useState } from 'react';
-import { toast } from 'sonner';
-import { match } from 'ts-pattern';
+import { createId } from "@paralleldrive/cuid2";
+import { useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "@tanstack/react-router";
+import { Effect } from "effect";
+import { Grid2x2, ListIcon, Trash2, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useCallback, useRef, useState } from "react";
+import { toast } from "sonner";
+import { match } from "ts-pattern";
 
-import { saveImageUrl } from '@/data/image';
-import { imageGalleryOptions } from '@/data/query-options/dashboardQueryOptions';
-import { cn } from '@/lib/utils';
-import { useSettingStore } from '@/store/settings';
+import { saveImageUrl } from "@/data/image";
+import { imageGalleryOptions } from "@/data/query-options/dashboardQueryOptions";
+import { cn } from "@/lib/utils";
+import { useSettingStore } from "@/store/settings";
 
-import { Button } from '../ui/button';
-import { ButtonGroup } from '../ui/button-group';
+import { Button } from "../ui/button";
+import { ButtonGroup } from "../ui/button-group";
 interface ImgBBResponse {
   data: {
     id: string;
@@ -43,9 +43,9 @@ export default function UploadDropzone() {
   const { ImgbbAPIKey } = useSettingStore();
   const queryClient = useQueryClient();
   const [entries, setEntries] = useState<FileEntry[]>([]);
-  const [fileProgress, setFileProgress] = useState<Record<number, number | 'done' | 'error'>>({});
+  const [fileProgress, setFileProgress] = useState<Record<number, number | "done" | "error">>({});
   const [uploading, setUploading] = useState(false);
-  const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
+  const [viewMode, setViewMode] = useState<"list" | "grid">("list");
   const [error, setError] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -61,12 +61,12 @@ export default function UploadDropzone() {
   }
 
   async function handleFiles(files: File[]) {
-    const validFiles = files.filter((file) => file.type.startsWith('image/'));
+    const validFiles = files.filter((file) => file.type.startsWith("image/"));
     if (validFiles.length === 0) {
-      setError('No valid image files found');
+      setError("No valid image files found");
       return;
     } else if (validFiles.length !== files.length) {
-      setError('Only image files are supported.');
+      setError("Only image files are supported.");
       return;
     }
     setError(null);
@@ -88,26 +88,26 @@ export default function UploadDropzone() {
     if (dropped) void handleFiles(Array.from(dropped));
   }, []);
 
-  async function uploadEntry(entry: FileEntry, index: number): Promise<void> {
+  async function uploadEntry(entry: FileEntry | undefined, index: number): Promise<void> {
     if (!ImgbbAPIKey) {
-      toast.error('API Key missing', { description: 'Set your API Key in settings.' });
-      throw new Error('No API key');
+      toast.error("API Key missing", { description: "Set your API Key in settings." });
+      throw new Error("No API key");
     }
 
-    const setProgress = (progress: number | 'done' | 'error') =>
+    const setProgress = (progress: number | "done" | "error") =>
       setFileProgress((prev) => ({ ...prev, [index]: progress }));
 
     setProgress(10);
 
-    const base64 = entry.src.includes(',') ? entry.src.split(',')[1] : entry.src;
+    const base64 = entry.src.includes(",") ? entry.src.split(",")[1] : entry.src;
     const formData = new FormData();
-    formData.append('image', base64 as string);
-    formData.append('name', entry.file.name.replace(/\.[^.]+$/, ''));
+    formData.append("image", base64 as string);
+    formData.append("name", entry.file.name.replace(/\.[^.]+$/, ""));
 
     setProgress(30);
 
     const res = await fetch(`https://api.imgbb.com/1/upload?key=${ImgbbAPIKey}`, {
-      method: 'POST',
+      method: "POST",
       body: formData,
     });
 
@@ -115,7 +115,7 @@ export default function UploadDropzone() {
 
     if (!res.ok) throw new Error(`ImgBB responded with ${res.status}`);
     const json: ImgBBResponse = await res.json();
-    if (!json.success) throw new Error('ImgBB upload failed');
+    if (!json.success) throw new Error("ImgBB upload failed");
 
     setProgress(85);
 
@@ -129,7 +129,7 @@ export default function UploadDropzone() {
       },
     });
 
-    setProgress('done');
+    setProgress("done");
   }
 
   async function onUploadAll() {
@@ -142,12 +142,12 @@ export default function UploadDropzone() {
     for (let i = 0; i < entries.length; i++) {
       try {
         await uploadEntry(entries[i], i);
-        toast.success(`Uploaded ${entries[i].file.name}`);
+        toast.success(`Uploaded ${entries[i]?.file.name}`);
       } catch (err) {
         hadError = true;
-        setFileProgress((prev) => ({ ...prev, [i]: 'error' }));
-        toast.error(`Failed: ${entries[i].file.name}`, {
-          description: err instanceof Error ? err.message : 'Unknown error',
+        setFileProgress((prev) => ({ ...prev, [i]: "error" }));
+        toast.error(`Failed: ${entries[i]?.file.name}`, {
+          description: err instanceof Error ? err.message : "Unknown error",
         });
       }
     }
@@ -216,7 +216,7 @@ export default function UploadDropzone() {
           className="hidden"
           onChange={(e) => {
             if (e.target.files) void handleFiles(Array.from(e.target.files));
-            e.target.value = '';
+            e.target.value = "";
           }}
         />
       </div>
@@ -240,7 +240,7 @@ export default function UploadDropzone() {
             variant="outline"
             size="icon"
             className="cursor-pointer"
-            onClick={() => setViewMode('list')}
+            onClick={() => setViewMode("list")}
           >
             <ListIcon />
           </Button>
@@ -248,7 +248,7 @@ export default function UploadDropzone() {
             variant="outline"
             size="icon"
             className="cursor-pointer"
-            onClick={() => setViewMode('grid')}
+            onClick={() => setViewMode("grid")}
           >
             <Grid2x2 />
           </Button>
@@ -269,8 +269,8 @@ export default function UploadDropzone() {
       {entries.length > 0 && (
         <AnimatePresence mode="wait">
           {match(viewMode)
-            .with('list', () => (
-              <motion.ul key="list" className={cn('space-y-2 flex flex-col')} exit={{ opacity: 0 }}>
+            .with("list", () => (
+              <motion.ul key="list" className={cn("space-y-2 flex flex-col")} exit={{ opacity: 0 }}>
                 {entries.map((entry, i) => {
                   const progress = fileProgress[i];
                   const itemKey = entry.src;
@@ -278,24 +278,24 @@ export default function UploadDropzone() {
                     <motion.li
                       key={itemKey}
                       className={cn(
-                        'overflow-hidden transition-all flex items-center gap-3 bg-slate-800/60 rounded-xl px-3 py-2 border border-slate-700',
+                        "overflow-hidden transition-all flex items-center gap-3 bg-slate-800/60 rounded-xl px-3 py-2 border border-slate-700",
                       )}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{
                         duration: 0.3,
-                        ease: 'easeOut',
+                        ease: "easeOut",
                         delay: i * 0.1,
                       }}
                     >
                       <img
                         src={entry.src}
                         alt={entry.file.name}
-                        className={cn('w-10 h-10 rounded-lg object-cover shrink-0')}
+                        className={cn("w-10 h-10 rounded-lg object-cover shrink-0")}
                       />
-                      <div className={cn('flex-1 min-w-0 space-y-1')}>
+                      <div className={cn("flex-1 min-w-0 space-y-1")}>
                         <p className="text-slate-200 text-xs truncate">{entry.file.name}</p>
-                        {typeof progress === 'number' && (
+                        {typeof progress === "number" && (
                           <div className="w-full bg-slate-700 rounded-full h-1">
                             <div
                               className="bg-primary h-1 rounded-full transition-all duration-300"
@@ -303,12 +303,10 @@ export default function UploadDropzone() {
                             />
                           </div>
                         )}
-                        {progress === 'done' && (
-                          <p className="text-zinc-200 text-xs">Uploaded ✓</p>
-                        )}
-                        {progress === 'error' && <p className="text-red-400 text-xs">Failed ✗</p>}
+                        {progress === "done" && <p className="text-zinc-200 text-xs">Uploaded ✓</p>}
+                        {progress === "error" && <p className="text-red-400 text-xs">Failed ✗</p>}
                       </div>
-                      {!uploading && progress !== 'done' && (
+                      {!uploading && progress !== "done" && (
                         <button
                           onClick={() => removeEntry(i)}
                           className="text-slate-500 hover:text-red-400 transition-colors shrink-0 cursor-pointer"
@@ -333,11 +331,11 @@ export default function UploadDropzone() {
                 })}
               </motion.ul>
             ))
-            .with('grid', () => (
+            .with("grid", () => (
               <motion.ul
                 key="grid"
                 className={cn(
-                  'space-y-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2',
+                  "space-y-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2",
                 )}
                 exit={{ opacity: 0 }}
               >
@@ -347,12 +345,12 @@ export default function UploadDropzone() {
                   return (
                     <motion.li
                       key={itemKey}
-                      className={cn('group flex flex-col gap-3')}
+                      className={cn("group flex flex-col gap-3")}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{
                         duration: 0.3,
-                        ease: 'easeOut',
+                        ease: "easeOut",
                         delay: i * 0.1,
                       }}
                     >
@@ -361,7 +359,7 @@ export default function UploadDropzone() {
                           src={entry.src}
                           alt={entry.file.name}
                           className={cn(
-                            'h-full w-full object-contain transition-transform duration-500 group-hover:scale-110',
+                            "h-full w-full object-contain transition-transform duration-500 group-hover:scale-110",
                           )}
                         />
                         <div className="absolute top-3 right-3 z-10">
@@ -379,9 +377,9 @@ export default function UploadDropzone() {
                           </Button>
                         </div>
                       </div>
-                      <div className={cn('flex-1 min-w-0 space-y-1')}>
+                      <div className={cn("flex-1 min-w-0 space-y-1")}>
                         <p className="text-slate-200 text-xs truncate">{entry.file.name}</p>
-                        {typeof progress === 'number' && (
+                        {typeof progress === "number" && (
                           <div className="w-full bg-slate-700 rounded-full h-1">
                             <div
                               className="bg-primary h-1 rounded-full transition-all duration-300"
@@ -389,10 +387,10 @@ export default function UploadDropzone() {
                             />
                           </div>
                         )}
-                        {progress === 'done' && (
+                        {progress === "done" && (
                           <p className="text-zinc-200 text-xs text-center">Uploaded ✓</p>
                         )}
-                        {progress === 'error' && (
+                        {progress === "error" && (
                           <p className="text-red-400 text-xs text-center">Failed ✗</p>
                         )}
                       </div>
@@ -415,7 +413,7 @@ export default function UploadDropzone() {
         >
           {uploading
             ? `Uploading…`
-            : `Upload ${entries.length} image${entries.length > 1 ? 's' : ''}`}
+            : `Upload ${entries.length} image${entries.length > 1 ? "s" : ""}`}
         </button>
       )}
     </div>

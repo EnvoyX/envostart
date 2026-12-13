@@ -4,7 +4,7 @@ import { useSelector } from "@tanstack/react-store";
 import { FlipHorizontal, FlipVertical } from "lucide-react";
 import { useRef, useState, useCallback } from "react";
 import {
-  Coordinates,
+  // Coordinates,
   Cropper,
   CropperPreviewRef,
   CropperRef,

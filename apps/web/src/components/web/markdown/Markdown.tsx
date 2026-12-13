@@ -1,18 +1,18 @@
-import rehypeToc from '@jsdevtools/rehype-toc';
-import { Check, Copy } from 'lucide-react';
-import { useState } from 'react';
-import Markdown from 'react-markdown';
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import oneDark from 'react-syntax-highlighter/dist/esm/styles/prism/one-dark';
-import rehypeAutolinkHeadings from 'rehype-autolink-headings';
-import rehypeKatex from 'rehype-katex';
-import rehypeSlug from 'rehype-slug';
-import remarkGfm from 'remark-gfm';
-import remarkMath from 'remark-math';
-import remarkMdx from 'remark-mdx';
-import remarkToc from 'remark-toc';
+import rehypeToc from "@jsdevtools/rehype-toc";
+import { Check, Copy } from "lucide-react";
+import { useState } from "react";
+import Markdown from "react-markdown";
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import oneDark from "react-syntax-highlighter/dist/esm/styles/prism/one-dark";
+import rehypeAutolinkHeadings from "rehype-autolink-headings";
+import rehypeKatex from "rehype-katex";
+import rehypeSlug from "rehype-slug";
+import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import remarkMdx from "remark-mdx";
+import remarkToc from "remark-toc";
 
-import { MarkdownImage } from './ImageBlock';
+import { MarkdownImage } from "./ImageBlock";
 
 export function MarkdownRenderer({ markdown }: { markdown: string }) {
   return (
@@ -21,18 +21,18 @@ export function MarkdownRenderer({ markdown }: { markdown: string }) {
         remarkMath,
         remarkGfm,
         remarkMdx,
-        [remarkToc, { heading: 'contents', maxDepth: 3 }],
+        [remarkToc, { heading: "contents", maxDepth: 3 }],
       ]}
       rehypePlugins={[
         rehypeKatex,
         rehypeSlug,
-        [rehypeAutolinkHeadings, { behavior: 'wrap' }],
+        [rehypeAutolinkHeadings, { behavior: "wrap" }],
         [
           rehypeToc,
           {
             cssClasses: {
-              toc: 'toc-content',
-              list: 'toc-list',
+              toc: "toc-content",
+              list: "toc-list",
             },
           },
         ],
@@ -42,12 +42,12 @@ export function MarkdownRenderer({ markdown }: { markdown: string }) {
         img: ({ src, alt }) => <MarkdownImage src={src} alt={alt} />,
 
         // this function intercepts the "code" tag in markdown
-        code({ node, inline, className, children, ...props }: any) {
-          const match = /language-(\w+)/.exec(className || '');
+        code({ _node, inline, className, children, ...props }: any) {
+          const match = /language-(\w+)/.exec(className || "");
           const [copied, setCopied] = useState(false);
 
           const onCopy = () => {
-            navigator.clipboard.writeText(children);
+            void navigator.clipboard.writeText(children);
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
           };
@@ -69,13 +69,13 @@ export function MarkdownRenderer({ markdown }: { markdown: string }) {
                 PreTag="div"
                 customStyle={{
                   margin: 0,
-                  padding: '1rem',
-                  fontSize: '0.9rem',
-                  lineHeight: '1.5',
+                  padding: "1rem",
+                  fontSize: "0.9rem",
+                  lineHeight: "1.5",
                   // borderRadius: '0.5rem',
                 }}
               >
-                {String(children).replace(/\n$/, '')}
+                {String(children).replace(/\n$/, "")}
               </SyntaxHighlighter>
             </div>
           ) : (
