@@ -1,8 +1,8 @@
-import { Span, TagsInput } from "@chakra-ui/react";
-import { useForm } from "@tanstack/react-form";
-import { useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
-import { useNavigate } from "@tanstack/react-router";
+import { Span, TagsInput } from '@chakra-ui/react';
+import { useForm } from '@tanstack/react-form';
+import { useQueryClient } from '@tanstack/react-query';
+import { Link } from '@tanstack/react-router';
+import { useNavigate } from '@tanstack/react-router';
 import {
   Pencil,
   Eye,
@@ -13,41 +13,41 @@ import {
   CopyCheck,
   Copy,
   EyeOff,
-} from "lucide-react";
-import { useState } from "react";
-import { toast } from "sonner";
-import { useDebounceValue } from "usehooks-ts";
+} from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { useDebounceValue } from 'usehooks-ts';
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Field,
   FieldContent,
   FieldDescription,
   FieldError,
   FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
-import { MarkdownRenderer } from "@/components/web/markdown/Markdown";
-import { createPostFn, updatePostFn } from "@/data/blog";
+} from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Textarea } from '@/components/ui/textarea';
+import { MarkdownRenderer } from '@/components/web/markdown/Markdown';
+import { createPostFn, updatePostFn } from '@/data/blog';
 import {
   dashboardBlogPostSlugOptions,
   dashboardBlogPostsOptions,
-} from "@/data/query-options/dashboardQueryOptions";
-import { Post } from "@/generated/prisma/client";
-import { cn } from "@/lib/utils";
-import { postSchema } from "@/schemas/blog";
+} from '@/data/query-options/dashboardQueryOptions';
+import { Post } from '@/generated/prisma/client';
+import { cn } from '@/lib/utils';
+import { postSchema } from '@/schemas/blog';
 
 export function BlogDashboardEditor({ initialData }: { initialData?: Post & { tags: string[] } }) {
   const [debouncedMarkdown, setDebouncedMarkdown] = useDebounceValue(
-    () => initialData?.content ?? "",
+    () => initialData?.content ?? '',
     500,
   );
-  const [activeTab, setActiveTab] = useState("edit-blog");
+  const [activeTab, setActiveTab] = useState('edit-blog');
   const [showPreview, setShowPreview] = useState(false);
   const [copied, setCopied] = useState(false);
   const queryClient = useQueryClient();
@@ -60,10 +60,10 @@ export function BlogDashboardEditor({ initialData }: { initialData?: Post & { ta
 
   const form = useForm({
     defaultValues: {
-      title: initialData?.title || "",
-      content: initialData?.content || "",
-      description: initialData?.description || "",
-      image: initialData?.image || "https://tanstack.com/assets/og-C0HGjoLl.png",
+      title: initialData?.title || '',
+      content: initialData?.content || '',
+      description: initialData?.description || '',
+      image: initialData?.image || 'https://tanstack.com/assets/og-C0HGjoLl.png',
       published: initialData?.published || false,
       showPrivateToFollowers: initialData?.showPrivateToFollowers || false,
       tags: initialData?.tags ?? [],
@@ -86,18 +86,18 @@ export function BlogDashboardEditor({ initialData }: { initialData?: Post & { ta
         void queryClient.invalidateQueries({
           ...dashboardBlogPostSlugOptions(initialData?.slug as string),
         });
-        toast.success("Blog updated succesfully!");
-        navigate({
-          to: "/dashboard/blog",
+        toast.success('Blog updated succesfully!');
+        void navigate({
+          to: '/dashboard/blog',
         });
       } else {
         await createPostFn({ data: value });
         void queryClient.invalidateQueries({
           ...dashboardBlogPostsOptions(),
         });
-        toast.success("Blog published succesfully!");
-        navigate({
-          to: "/dashboard/blog",
+        toast.success('Blog published succesfully!');
+        void navigate({
+          to: '/dashboard/blog',
         });
       }
     },
@@ -180,7 +180,7 @@ export function BlogDashboardEditor({ initialData }: { initialData?: Post & { ta
               <Field orientation="horizontal" data-invalid={isInvalid}>
                 <FieldContent>
                   <FieldLabel htmlFor="form-tanstack-switch-visibility">
-                    Visibility ({field.state.value === true ? "Public" : "Private"})
+                    Visibility ({field.state.value === true ? 'Public' : 'Private'})
                   </FieldLabel>
                   <FieldDescription>
                     Enable whether this blog published to public or keep in private.
@@ -193,7 +193,7 @@ export function BlogDashboardEditor({ initialData }: { initialData?: Post & { ta
                   checked={field.state.value}
                   onCheckedChange={(checked) => {
                     field.handleChange(checked);
-                    if (checked === true) form.setFieldValue("showPrivateToFollowers", false);
+                    if (checked === true) form.setFieldValue('showPrivateToFollowers', false);
                   }}
                   aria-invalid={isInvalid}
                 />
@@ -216,7 +216,7 @@ export function BlogDashboardEditor({ initialData }: { initialData?: Post & { ta
                       <Field orientation="horizontal" data-invalid={isInvalid}>
                         <FieldContent>
                           <FieldLabel htmlFor="form-tanstack-switch-visibility">
-                            Show to Followers ({field.state.value === true ? "Shown" : "Hidden"})
+                            Show to Followers ({field.state.value === true ? 'Shown' : 'Hidden'})
                           </FieldLabel>
                           <FieldDescription>
                             Enable whether this blog is shown to followers or hidden.
@@ -317,10 +317,10 @@ export function BlogDashboardEditor({ initialData }: { initialData?: Post & { ta
 
         <div className="hidden md:block">
           <div className="flex gap-2 items-center">
-            <Button variant={"outline"} asChild>
+            <Button variant={'outline'} asChild>
               <Link
                 to={
-                  initialData ? "/dashboard/blog/$slug/edit/md-editor" : "/dashboard/blog/md-editor"
+                  initialData ? '/dashboard/blog/$slug/edit/md-editor' : '/dashboard/blog/md-editor'
                 }
                 params={{
                   slug: initialData?.slug,
@@ -333,7 +333,7 @@ export function BlogDashboardEditor({ initialData }: { initialData?: Post & { ta
             <Button
               onClick={() => handleCopy(debouncedMarkdown)}
               className="cursor-pointer"
-              variant={"outline"}
+              variant={'outline'}
             >
               {copied ? (
                 <span className="flex gap-1">
@@ -348,8 +348,8 @@ export function BlogDashboardEditor({ initialData }: { initialData?: Post & { ta
               )}
             </Button>
             <Button
-              size={"sm"}
-              variant={"default"}
+              size={'sm'}
+              variant={'default'}
               onClick={() => setShowPreview((prev) => !prev)}
               className="cursor-pointer"
             >
@@ -371,9 +371,9 @@ export function BlogDashboardEditor({ initialData }: { initialData?: Post & { ta
                 <Button
                   onClick={() => form.handleSubmit()}
                   disabled={isSubmitting}
-                  className={cn("gap-2", {
-                    "cursor-pointer": !isSubmitting,
-                    "cursor-not-allowed": isSubmitting,
+                  className={cn('gap-2', {
+                    'cursor-pointer': !isSubmitting,
+                    'cursor-not-allowed': isSubmitting,
                   })}
                 >
                   {isSubmitting ? (
@@ -381,7 +381,7 @@ export function BlogDashboardEditor({ initialData }: { initialData?: Post & { ta
                   ) : (
                     <Save className="size-4" />
                   )}
-                  {initialData ? "Update Blog" : "Publish Blog"}
+                  {initialData ? 'Update Blog' : 'Publish Blog'}
                 </Button>
               )}
             />
@@ -410,7 +410,7 @@ export function BlogDashboardEditor({ initialData }: { initialData?: Post & { ta
               <CardContent className="pt-6">
                 {EditorFields}
                 <Button onClick={() => form.handleSubmit()} className="w-full mt-6 gap-2">
-                  <Save className="size-4" /> {initialData ? "Update" : "Publish"}
+                  <Save className="size-4" /> {initialData ? 'Update' : 'Publish'}
                 </Button>
               </CardContent>
             </Card>
@@ -424,21 +424,21 @@ export function BlogDashboardEditor({ initialData }: { initialData?: Post & { ta
                     selector={(state) => [state.values]}
                     children={([values]) => (
                       <section className="overflow-auto max-h-screen scrollbar-none">
-                        <h1 className="text-2xl font-bold mb-4">{values?.title || "Untitled"}</h1>
+                        <h1 className="text-2xl font-bold mb-4">{values?.title || 'Untitled'}</h1>
                         <h3>
                           {values?.description ||
-                            "Some description that makes you flabbergasted..."}
+                            'Some description that makes you flabbergasted...'}
                         </h3>
                         <div className="aspect-video w-full overflow-hidden">
                           <h4>Image Preview</h4>
                           <img
-                            src={values?.image ?? "https://tanstack.com/assets/og-C0HGjoLl.png"}
-                            alt={values?.title ?? "Blog Thumbnail"}
+                            src={values?.image ?? 'https://tanstack.com/assets/og-C0HGjoLl.png'}
+                            alt={values?.title ?? 'Blog Thumbnail'}
                             className="h-full w-full object-cover group-hover:scale-105 transition-transform "
                           />
                         </div>
                         <MarkdownRenderer
-                          markdown={debouncedMarkdown || "*Nothing to preview...*"}
+                          markdown={debouncedMarkdown || '*Nothing to preview...*'}
                         />
                       </section>
                     )}
@@ -475,20 +475,20 @@ export function BlogDashboardEditor({ initialData }: { initialData?: Post & { ta
                 selector={(state) => [state.values]}
                 children={([values]) => (
                   <main>
-                    <h1 className="mt-0">{values?.title || "Untitled Blog"}</h1>
+                    <h1 className="mt-0">{values?.title || 'Untitled Blog'}</h1>
                     <h3>
-                      {values?.description || "Some description that makes you flabbergasted..."}
+                      {values?.description || 'Some description that makes you flabbergasted...'}
                     </h3>
                     <div className="aspect-video w-full overflow-hidden">
                       <h4>Image Preview</h4>
                       <img
-                        src={values?.image ?? "https://tanstack.com/assets/og-C0HGjoLl.png"}
-                        alt={values?.title ?? "Blog Thumbnail"}
+                        src={values?.image ?? 'https://tanstack.com/assets/og-C0HGjoLl.png'}
+                        alt={values?.title ?? 'Blog Thumbnail'}
                         className="h-full w-full object-cover group-hover:scale-105 transition-transform"
                       />
                     </div>
                     <MarkdownRenderer
-                      markdown={debouncedMarkdown || "Start typing to see the preview..."}
+                      markdown={debouncedMarkdown || 'Start typing to see the preview...'}
                     />
                   </main>
                 )}
