@@ -1,6 +1,6 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { formatDistanceToNow, intlFormatDistance, intlFormat } from "date-fns";
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { formatDistanceToNow, intlFormatDistance, intlFormat } from 'date-fns';
 import {
   ArrowRight,
   Code2,
@@ -11,14 +11,14 @@ import {
   ArrowUpRight,
   LucideClockFading,
   BookOpenText,
-} from "lucide-react";
+} from 'lucide-react';
 
-import { Footer } from "@/components/web/footer";
-import { Navbar } from "@/components/web/navbar";
-import { authorBlogOptions, authorPostOptions } from "@/data/query-options/queryOptions";
-import { User } from "@/generated/prisma/client";
+import { Footer } from '@/components/web/footer';
+import { Navbar } from '@/components/web/navbar';
+import { authorBlogOptions, authorPostOptions } from '@/data/query-options/queryOptions';
+import { User } from '@/generated/prisma/client';
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute('/')({
   loader: ({ context }) => {
     context.queryClient.prefetchQuery(authorPostOptions());
     context.queryClient.prefetchQuery(authorBlogOptions());
@@ -28,21 +28,21 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Home | Envostart" },
+      { title: 'Home | Envostart' },
       {
-        name: "Envostart",
-        content: "Welcome to my TanStack Start playground!",
+        name: 'Envostart',
+        content: 'Welcome to my TanStack Start playground!',
       },
-      { property: "og:title", content: "Home | Envostart" },
+      { property: 'og:title', content: 'Home | Envostart' },
       {
-        property: "og:description",
-        content: "Welcome to my TanStack Start playground",
+        property: 'og:description',
+        content: 'Welcome to my TanStack Start playground',
       },
       {
-        property: "og:image",
-        content: "https://tanstack.com/assets/og-C0HGjoLl.png",
+        property: 'og:image',
+        content: 'https://tanstack.com/assets/og-C0HGjoLl.png',
       },
-      { property: "og:type", content: "website" },
+      { property: 'og:type', content: 'website' },
     ],
   }),
   component: App,
@@ -63,7 +63,7 @@ function App() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
             </span>
-            <p>Made with TanStack Start (RC)</p>
+            <p>Made with TanStack Start (1.0)</p>
           </div>
           <h1 className="text-6xl md:text-7xl font-extrabold tracking-tight mb-6 bg-linear-to-b from-white to-zinc-400 bg-clip-text text-transparent">
             Envostart
@@ -88,7 +88,7 @@ function App() {
               <Code2 size={18} /> Github
             </a>
           </div>
-          {user && user.role !== "USER" && (
+          {user && user.role !== 'USER' && (
             <div className="sm:flex gap-4 justify-center my-4">
               <Link
                 to="/blogposts"
@@ -111,7 +111,7 @@ function App() {
               to="/post"
               className="text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1 transition-colors group font-mono"
             >
-              View all{" "}
+              View all{' '}
               <ArrowUpRight
                 size={14}
                 className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
@@ -134,7 +134,7 @@ function App() {
                   >
                     <header className="flex items-center gap-3 mb-3">
                       <img
-                        src={post.author.image ?? ""}
+                        src={post.author.image ?? ''}
                         alt={post.author.name}
                         className="w-9 h-9 rounded-full object-cover border border-zinc-800"
                       />
@@ -190,7 +190,7 @@ function App() {
               to="/blog"
               className="text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1 transition-colors group font-mono"
             >
-              View all{" "}
+              View all{' '}
               <ArrowUpRight
                 size={14}
                 className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
@@ -210,16 +210,16 @@ function App() {
                 <article className="group relative bg-linear-to-b from-zinc-900/60 to-zinc-900/20 border border-zinc-800 hover:border-zinc-700 p-6 rounded-2xl transition-all duration-300 overflow-hidden">
                   <div className="flex flex-wrap items-center gap-3 mb-4 text-xs text-zinc-400">
                     <span className="flex items-center gap-1">
-                      <Calendar size={12} className="text-zinc-500" />{" "}
+                      <Calendar size={12} className="text-zinc-500" />{' '}
                       {intlFormat(new Date(article.createdAt), {
-                        month: "long",
-                        day: "numeric",
-                        year: "numeric",
+                        month: 'long',
+                        day: 'numeric',
+                        year: 'numeric',
                       })}
                     </span>
                     <span className="text-zinc-700">•</span>
                     <span className="flex items-center gap-1">
-                      <LucideClockFading size={12} className="text-zinc-500" />{" "}
+                      <LucideClockFading size={12} className="text-zinc-500" />{' '}
                       {intlFormatDistance(new Date(article.updatedAt), new Date())}
                     </span>
                     <div className="sm:ml-auto flex flex-wrap gap-1.5">
@@ -253,7 +253,7 @@ function App() {
                   </p>
 
                   <div className="flex items-center gap-1 text-xs font-bold text-zinc-400 group-hover:text-white transition-colors">
-                    Read Article{" "}
+                    Read Article{' '}
                     <ArrowRight
                       size={14}
                       className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"
