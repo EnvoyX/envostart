@@ -1,9 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { renderRichText } from "@storyblok/react";
-import { fetchStory } from "@/server/storyblok";
-import { ArrowLeft } from "lucide-react";
+import { StoryblokRichText } from '@storyblok/react';
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowLeft } from 'lucide-react';
 
-export const Route = createFileRoute("/_general/articles/$slug/")({
+import { richTextComponents } from '@/components/storyblok/RichTextBlok';
+import { fetchStory } from '@/server/storyblok';
+
+export const Route = createFileRoute('/_general/articles/$slug/')({
   component: BlogPost,
   loader: ({ params }) =>
     fetchStory({
@@ -15,24 +17,24 @@ export const Route = createFileRoute("/_general/articles/$slug/")({
     meta: [
       { title: `${loaderData?.content?.title || loaderData?.name} | Envostart` },
       {
-        name: "description",
-        content: loaderData?.content?.description || "Welcome to my TanStack Start playground!",
+        name: 'description',
+        content: loaderData?.content?.description || 'Welcome to my TanStack Start playground!',
       },
       {
-        property: "og:title",
-        content: loaderData?.content?.title || loaderData?.name || "Article | Envostart",
+        property: 'og:title',
+        content: loaderData?.content?.title || loaderData?.name || 'Article | Envostart',
       },
       {
-        property: "og:description",
+        property: 'og:description',
         content:
-          loaderData?.content?.description || "Create your own article and write your thoughts!",
+          loaderData?.content?.description || 'Create your own article and write your thoughts!',
       },
       {
-        property: "og:image",
+        property: 'og:image',
         content:
-          loaderData?.content?.image?.filename || "https://tanstack.com/assets/og-C0HGjoLl.png",
+          loaderData?.content?.image?.filename || 'https://tanstack.com/assets/og-C0HGjoLl.png',
       },
-      { property: "og:type", content: "article" },
+      { property: 'og:type', content: 'article' },
     ],
   }),
 });
@@ -43,8 +45,6 @@ function BlogPost() {
   if (!story) {
     return <div className="container min-h-screen mx-auto px-4 py-8">Post not found</div>;
   }
-
-  const renderedContent = story.content?.content ? renderRichText(story.content.content) : "";
 
   return (
     <article className="container min-h-screen max-w-5xl mx-auto px-4 py-8">
@@ -105,10 +105,11 @@ function BlogPost() {
           ))}
         </div>
       )}
-      <div
-        className="prose dark:prose-invert max-w-none"
-        dangerouslySetInnerHTML={{ __html: renderedContent }}
-      />
+      <div className="prose dark:prose-invert max-w-none">
+        {story.content?.content ? (
+          <StoryblokRichText document={story.content.content} components={richTextComponents} />
+        ) : null}
+      </div>
     </article>
   );
 }

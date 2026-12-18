@@ -1,21 +1,29 @@
-import { storyblokEditable } from "@storyblok/react";
+import type { StoryblokBlockComponentProps } from '@storyblok/react';
 
-export default function Author({ blok }: { blok: any }) {
+type AuthorBlock = {
+  name?: string;
+  bio?: string;
+  avatar?: {
+    filename?: string;
+  };
+};
+
+export default function Author({ block, editable }: StoryblokBlockComponentProps<AuthorBlock>) {
   return (
-    <div {...storyblokEditable(blok)} className="flex items-center gap-4">
-      {blok.avatar?.filename && (
+    <div {...editable} className="flex items-center gap-4">
+      {block.avatar?.filename && (
         <img
-          src={blok.avatar.filename}
-          alt={blok.name}
+          src={block.avatar.filename}
+          alt={block.name}
           className="h-12 w-12 rounded-full object-cover"
         />
       )}
       <div>
-        <h3 className="font-semibold">{blok.name}</h3>
-        {blok.bio && (
+        <h3 className="font-semibold">{block.name}</h3>
+        {block.bio && (
           <div
             className="text-sm text-muted-foreground"
-            dangerouslySetInnerHTML={{ __html: blok.bio }}
+            dangerouslySetInnerHTML={{ __html: block.bio }}
           />
         )}
       </div>

@@ -20,8 +20,8 @@ import { User } from '@/generated/prisma/client';
 
 export const Route = createFileRoute('/')({
   loader: ({ context }) => {
-    context.queryClient.prefetchQuery(authorPostOptions());
-    context.queryClient.prefetchQuery(authorBlogOptions());
+    void context.queryClient.query(authorPostOptions());
+    void context.queryClient.query(authorBlogOptions());
     return {
       user: context.user,
     };

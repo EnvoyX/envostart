@@ -1,1 +1,17 @@
-pnpm-*
+# pnpm
+/db-core
+/devtools
+/devtools-vite-plugin
+/getting-started
+/meta-framework
+/migrate-from-nextjs
+/migrate-from-react-router
+/migrate-v8-to-v9
+/react-db
+/react-hotkeys
+/react-router
+/react-start
+/router-plugin
+/router-query
+/table-state
+# pnpm end
