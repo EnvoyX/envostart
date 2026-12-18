@@ -22,6 +22,7 @@ interface PostSummary {
   categories?: Array<{
     title: string;
   }>;
+  tags?: Array<string>;
 }
 
 export const fetchAllPosts = createServerFn({ method: 'GET' }).handler(async ({ context }) => {

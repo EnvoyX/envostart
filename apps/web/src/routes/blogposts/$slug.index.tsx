@@ -67,19 +67,29 @@ function PostDetailPage() {
   return (
     <article className="max-w-3xl mx-auto px-4 py-12">
       {post.categories?.length > 0 && (
-        <div className="flex gap-2 mb-3">
+        <div className="flex flex-wrap gap-2 mb-3">
           <Link to="/blogposts">
             <p className="text-xs font-medium px-2.5 py-1 bg-neutral-400 text-white dark:bg-white dark:text-black rounded-full hover:bg-neutral-500 dark:hover:bg-neutral-200 flex items-center">
               <ArrowLeft className="w-4 h-4 mr-1" />
               <span>Blogposts</span>
             </p>
           </Link>
-          {post.categories.map((cat: { title: string }) => (
+          {
+            //   post.categories.map((cat: { title: string }) => (
+            // <span
+            //     key={cat.title}
+            //     className="text-xs font-medium px-2.5 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-full text-neutral-600 dark:text-neutral-400"
+            //   >
+            //     {cat.title}
+            //   </span>
+            // ))
+          }
+          {post.tags.map((tag: string) => (
             <span
-              key={cat.title}
+              key={tag}
               className="text-xs font-medium px-2.5 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-full text-neutral-600 dark:text-neutral-400"
             >
-              {cat.title}
+              {tag}
             </span>
           ))}
         </div>

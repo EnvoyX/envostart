@@ -17,7 +17,8 @@ export const POSTS_QUERY = groq`*[
     },
     categories[]->{
       title
-    }
+    },
+    tags
   }`;
 
 export const POST_SLUG_QUERY = groq`*[_type == "post" && slug.current == $slug][0]{

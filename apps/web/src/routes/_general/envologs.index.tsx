@@ -78,12 +78,22 @@ function PostsListPage() {
             <div className="flex flex-1 flex-col p-6">
               {post.categories && post.categories.length > 0 && (
                 <div className="flex flex-wrap gap-2 mb-3">
-                  {post.categories.map((category) => (
+                  {
+                    //   post.categories.map((category) => (
+                    //   <span
+                    //     key={category.title}
+                    //     className="rounded-full bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 text-xs font-medium text-neutral-700 dark:text-neutral-300"
+                    //   >
+                    //     {category.title}
+                    //   </span>
+                    // ))
+                  }
+                  {post.tags?.map((tag) => (
                     <span
-                      key={category.title}
+                      key={tag}
                       className="rounded-full bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 text-xs font-medium text-neutral-700 dark:text-neutral-300"
                     >
-                      {category.title}
+                      {tag}
                     </span>
                   ))}
                 </div>
